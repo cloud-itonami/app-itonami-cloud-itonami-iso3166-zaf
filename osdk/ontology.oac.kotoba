@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-zaf
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.zafmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-zaf")
+  (:iri-base "https://itonami.cloud/ns/zaf-market-entry-compliance#")
+
+  (class :zaf-market-entry-compliance/ZafMarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/entityId)
+    (:required [:zaf-market-entry-compliance/entityId :zaf-market-entry-compliance/registrationNumber :zaf-market-entry-compliance/legalName :zaf-market-entry-compliance/iso3166Code :zaf-market-entry-compliance/registrationTimestamp :zaf-market-entry-compliance/isBbeeCompliant])
+    (:invariant "Every ZafStatuteRecord and ZafCultureCatalogEntry must have a non-null sourceUrl and a non-null retrievedAt timestamp; entries without spec-")
+    (:meaning "Enforces that every statute and culture catalog entry must cite a source URL that was actually fetched and read, with no fabricated entries."))
+
+  (class :zaf-market-entry-compliance/ZafStatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/statuteId)
+    (:required [:zaf-market-entry-compliance/statuteId :zaf-market-entry-compliance/statuteTitle :zaf-market-entry-compliance/sourceUrl :zaf-market-entry-compliance/retrievedAt :zaf-market-entry-compliance/effectiveDate :zaf-market-entry-compliance/isVerified :zaf-market-entry-compliance/catalogEntryId])
+    (:invariant "For any ZafMarketEntryEntity, the sequenceOrder values of its associated ZafCompliancePhase records must form a contiguous, strictly increas")
+    (:meaning "Ensures compliance phases follow a strict sequential ordering within the market-entry lifecycle."))
+
+  (class :zaf-market-entry-compliance/ZafCultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/catalogEntryId)
+    (:required [:zaf-market-entry-compliance/catalogEntryId :zaf-market-entry-compliance/category :zaf-market-entry-compliance/name :zaf-market-entry-compliance/sourceUrl :zaf-market-entry-compliance/retrievedAt :zaf-market-entry-compliance/summary])
+    (:invariant "Once a ZafAuditLedgerEntry has isImmutable set to true, no subsequent mutation of any property on that entry is permitted.")
+    (:meaning "Guarantees that sealed audit ledger entries cannot be modified."))
+
+  (class :zaf-market-entry-compliance/ZafCompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/phaseId)
+    (:required [:zaf-market-entry-compliance/phaseId :zaf-market-entry-compliance/phaseName :zaf-market-entry-compliance/sequenceOrder :zaf-market-entry-compliance/startedAt :zaf-market-entry-compliance/completedAt :zaf-market-entry-compliance/isTerminal :zaf-market-entry-compliance/entityId :zaf-market-entry-compliance/statuteId])
+    (:invariant "A ZafMarketEntryEntity with isBbeeCompliant set to false must not advance to any ZafCompliancePhase beyond the registration phase.")
+    (:meaning "Enforces B-BBEE scorecard requirements for market-entry entities operating in South African public-sector procurement."))
+
+  (class :zaf-market-entry-compliance/ZafGovernorContract
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/contractId)
+    (:required [:zaf-market-entry-compliance/contractId :zaf-market-entry-compliance/contractName :zaf-market-entry-compliance/ruleCount :zaf-market-entry-compliance/lastEvaluatedAt :zaf-market-entry-compliance/isEnforced :zaf-market-entry-compliance/violationThreshold :zaf-market-entry-compliance/entityId])
+    (:invariant "A ZafCompliancePhase transition for a ZafMarketEntryEntity is only permitted when at least one associated ZafGovernorContract has isEnforced")
+    (:meaning "Ensures that only enforced governor contracts can gate compliance phase transitions."))
+
+  (class :zaf-market-entry-compliance/ZafAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:zaf-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :zaf-market-entry-compliance/ledgerEntryId)
+    (:required [:zaf-market-entry-compliance/ledgerEntryId :zaf-market-entry-compliance/actionDescription :zaf-market-entry-compliance/actorId :zaf-market-entry-compliance/occurredAt :zaf-market-entry-compliance/isImmutable :zaf-market-entry-compliance/checksum :zaf-market-entry-compliance/phaseId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record in the compliance audit ledger, capturing state transitions and governance decisions."))
+
+  (relation :zaf-market-entry-compliance/entityHasCompliancePhase
+    (:from :zaf-market-entry-compliance/ZafMarketEntryEntity)
+    (:to :zaf-market-entry-compliance/ZafCompliancePhase)
+    (:foreign-key :zaf-market-entry-compliance/entityId))
+
+  (relation :zaf-market-entry-compliance/entityGovernedByContract
+    (:from :zaf-market-entry-compliance/ZafMarketEntryEntity)
+    (:to :zaf-market-entry-compliance/ZafGovernorContract)
+    (:foreign-key :zaf-market-entry-compliance/entityId))
+
+  (relation :zaf-market-entry-compliance/statuteInformsPhase
+    (:from :zaf-market-entry-compliance/ZafStatuteRecord)
+    (:to :zaf-market-entry-compliance/ZafCompliancePhase)
+    (:foreign-key :zaf-market-entry-compliance/statuteId))
+
+  (relation :zaf-market-entry-compliance/phaseRecordedInLedger
+    (:from :zaf-market-entry-compliance/ZafCompliancePhase)
+    (:to :zaf-market-entry-compliance/ZafAuditLedgerEntry)
+    (:foreign-key :zaf-market-entry-compliance/phaseId))
+
+  (relation :zaf-market-entry-compliance/catalogEntryCitesStatute
+    (:from :zaf-market-entry-compliance/ZafCultureCatalogEntry)
+    (:to :zaf-market-entry-compliance/ZafStatuteRecord)
+    (:foreign-key :zaf-market-entry-compliance/catalogEntryId))
+
+  (action :zaf-market-entry-compliance/register-market-entry-entity
+    (:target :zaf-market-entry-compliance/ZafMarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new business entity for public-sector market entry in South Africa, initiating the compliance lifecycle."))
+
+  (action :zaf-market-entry-compliance/advance-compliance-phase
+    (:target :zaf-market-entry-compliance/ZafCompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a market-entry entity to the next compliance phase, enforcing governor contract rules."))
+
+  (action :zaf-market-entry-compliance/verify-statute-provenance
+    (:target :zaf-market-entry-compliance/ZafStatuteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetches and verifies the source URL for a statute record, updating the retrievedAt timestamp and verification status."))
+
+  (action :zaf-market-entry-compliance/seal-audit-ledger-entry
+    (:target :zaf-market-entry-compliance/ZafAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, computing and storing its integrity checksum."))
+
+  (action :zaf-market-entry-compliance/evaluate-governor-contract
+    (:target :zaf-market-entry-compliance/ZafGovernorContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the governor contract evaluation against a market-entry entity, updating the lastEvaluatedAt timestamp and flagging violations."))
+
+  (action :zaf-market-entry-compliance/ingest-culture-catalog-entry
+    (:target :zaf-market-entry-compliance/ZafCultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to the country-level regional-culture catalog, requiring a verified source URL and retrievedAt timestamp."))
+
+)
