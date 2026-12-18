@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ZafCompliancePhase } from './ZafCompliancePhase.js';
-import type { ZafCultureCatalogEntry } from './ZafCultureCatalogEntry.js';
+import type { Iso3166ZafSchemeEntry } from './Iso3166ZafSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZafStatuteRecord {
+export namespace Iso3166ZafReceipt {
   export type PropertyKeys =
-    | 'catalogEntryId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'statuteId'
-    | 'statuteTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<ZafCultureCatalogEntry>;
-    readonly informedPhases: ZafCompliancePhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ZafSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace ZafStatuteRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'RootCid'
      */
-    readonly statuteId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ZafStatuteRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZafStatuteRecord, ZafStatuteRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ZafReceipt, Iso3166ZafReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafStatuteRecord.Props = keyof ZafStatuteRecord.Props,
-  > = $Osdk.Instance<ZafStatuteRecord, OPTIONS, K>;
+    K extends keyof Iso3166ZafReceipt.Props = keyof Iso3166ZafReceipt.Props,
+  > = $Osdk.Instance<Iso3166ZafReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafStatuteRecord.Props = keyof ZafStatuteRecord.Props,
+    K extends keyof Iso3166ZafReceipt.Props = keyof Iso3166ZafReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZafStatuteRecord extends $ObjectTypeDefinition {
+export interface Iso3166ZafReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZafStatuteRecord';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166ZafReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZafStatuteRecord.ObjectSet;
-    props: ZafStatuteRecord.Props;
-    linksType: ZafStatuteRecord.Links;
-    strictProps: ZafStatuteRecord.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'ZafStatuteRecord';
-    description: 'A statutory instrument or regulation governing market entry, sourced from statute.facts with provenance-cited URLs.';
-    displayName: 'Statute Record';
+    objectSet: Iso3166ZafReceipt.ObjectSet;
+    props: Iso3166ZafReceipt.Props;
+    linksType: Iso3166ZafReceipt.Links;
+    strictProps: Iso3166ZafReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166ZafReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ZAF.';
+    displayName: 'ISO3166-ZAF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface ZafStatuteRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<ZafCultureCatalogEntry, false>;
-      informedPhases: $ObjectMetadata.Link<ZafCompliancePhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ZafSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface ZafStatuteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'RootCid'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteTitle'
+       *   display name: 'SchemeEntryId'
        */
-      statuteTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ZafStatuteRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ZafStatuteRecord';
+    rid: 'ri.Iso3166ZafReceipt';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ZafStatuteRecord = {
+export const Iso3166ZafReceipt = {
   type: 'object',
-  apiName: 'ZafStatuteRecord',
+  apiName: 'Iso3166ZafReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZafStatuteRecord',
+    rid: 'ri.Iso3166ZafReceipt',
   },
-} satisfies ZafStatuteRecord & { internalDoNotUseMetadata: { rid: string } } as ZafStatuteRecord;
+} satisfies Iso3166ZafReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166ZafReceipt;

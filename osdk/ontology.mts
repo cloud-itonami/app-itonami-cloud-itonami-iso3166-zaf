@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,296 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objZafMarketEntryEntity = defineObject({
-  apiName: "ZafMarketEntryEntity",
-  displayName: "Market-Entry Entity",
-  pluralDisplayName: "Market-Entry Entitys",
-  description: "A business entity registered for public-sector market entry in South Africa, tracked through the marketentry registry and governor pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIso3166ZafSchemeEntry = defineObject({
+  apiName: "Iso3166ZafSchemeEntry",
+  displayName: "ISO3166-ZAF Scheme Entry",
+  pluralDisplayName: "ISO3166-ZAF Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-ZAF).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    registrationNumber: str(),
-    legalName: str(),
-    iso3166Code: str(),
-    registrationTimestamp: ts(),
-    isBbeeCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZafStatuteRecord = defineObject({
-  apiName: "ZafStatuteRecord",
-  displayName: "Statute Record",
-  pluralDisplayName: "Statute Records",
-  description: "A statutory instrument or regulation governing market entry, sourced from statute.facts with provenance-cited URLs.",
-  primaryKeyPropertyApiName: "statuteId",
-  titlePropertyApiName: "statuteId",
+export const objIso3166ZafConceptNode = defineObject({
+  apiName: "Iso3166ZafConceptNode",
+  displayName: "ISO3166-ZAF Concept Node",
+  pluralDisplayName: "ISO3166-ZAF Concept Nodes",
+  description: "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    statuteId: str(),
-    statuteTitle: str(),
-    sourceUrl: str(),
-    retrievedAt: ts(),
-    effectiveDate: ts(),
-    isVerified: bool(),
-    catalogEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZafCultureCatalogEntry = defineObject({
-  apiName: "ZafCultureCatalogEntry",
-  displayName: "Culture Catalog Entry",
-  pluralDisplayName: "Culture Catalog Entrys",
-  description: "A single entry in the country-level regional-culture catalog (national dishes, protected products, crafts, festivals, heritage sites) for South Africa.",
-  primaryKeyPropertyApiName: "catalogEntryId",
-  titlePropertyApiName: "catalogEntryId",
+export const objIso3166ZafCrosswalkEdge = defineObject({
+  apiName: "Iso3166ZafCrosswalkEdge",
+  displayName: "ISO3166-ZAF Crosswalk Edge",
+  pluralDisplayName: "ISO3166-ZAF Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISO3166-ZAF concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    catalogEntryId: str(),
-    category: str(),
-    name: str(),
-    sourceUrl: str(),
-    retrievedAt: ts(),
-    summary: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZafCompliancePhase = defineObject({
-  apiName: "ZafCompliancePhase",
-  displayName: "Compliance Phase",
-  pluralDisplayName: "Compliance Phases",
-  description: "A phase in the market-entry compliance lifecycle, modeled from the marketentry.phase module, tracking progression through governor contracts.",
-  primaryKeyPropertyApiName: "phaseId",
-  titlePropertyApiName: "phaseId",
+export const objIso3166ZafReceipt = defineObject({
+  apiName: "Iso3166ZafReceipt",
+  displayName: "ISO3166-ZAF Yataverse Receipt",
+  pluralDisplayName: "ISO3166-ZAF Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISO3166-ZAF.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    phaseId: str(),
-    phaseName: str(),
-    sequenceOrder: int(),
-    startedAt: ts(),
-    completedAt: ts(),
-    isTerminal: bool(),
-    entityId: str(),
-    statuteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZafGovernorContract = defineObject({
-  apiName: "ZafGovernorContract",
-  displayName: "Governor Contract",
-  pluralDisplayName: "Governor Contracts",
-  description: "A contract enforced by the market-entry-compliance-governor, defining rules and invariants for entity compliance verification.",
-  primaryKeyPropertyApiName: "contractId",
-  titlePropertyApiName: "contractId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    contractId: str(),
-    contractName: str(),
-    ruleCount: int(),
-    lastEvaluatedAt: ts(),
-    isEnforced: bool(),
-    violationThreshold: dbl(),
-    entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objZafAuditLedgerEntry = defineObject({
-  apiName: "ZafAuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable audit record in the compliance audit ledger, capturing state transitions and governance decisions.",
-  primaryKeyPropertyApiName: "ledgerEntryId",
-  titlePropertyApiName: "ledgerEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    ledgerEntryId: str(),
-    actionDescription: str(),
-    actorId: str(),
-    occurredAt: ts(),
-    isImmutable: bool(),
-    checksum: str(),
-    phaseId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkEntityHasCompliancePhase = defineLink({
-  apiName: "entityHasCompliancePhase",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objZafMarketEntryEntity,
+    object: objIso3166ZafSchemeEntry,
     metadata: {
-      apiName: "compliancePhases",
-      displayName: "compliancePhases",
-      pluralDisplayName: "compliancePhases",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZafCompliancePhase,
+    object: objIso3166ZafConceptNode,
     metadata: {
-      apiName: "entity",
-      displayName: "entity",
-      pluralDisplayName: "entity",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkEntityGovernedByContract = defineLink({
-  apiName: "entityGovernedByContract",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objZafMarketEntryEntity,
+    object: objIso3166ZafConceptNode,
     metadata: {
-      apiName: "governorContracts",
-      displayName: "governorContracts",
-      pluralDisplayName: "governorContracts",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZafGovernorContract,
+    object: objIso3166ZafCrosswalkEdge,
     metadata: {
-      apiName: "entity",
-      displayName: "entity",
-      pluralDisplayName: "entity",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkStatuteInformsPhase = defineLink({
-  apiName: "statuteInformsPhase",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objZafStatuteRecord,
+    object: objIso3166ZafSchemeEntry,
     metadata: {
-      apiName: "informedPhases",
-      displayName: "informedPhases",
-      pluralDisplayName: "informedPhases",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZafCompliancePhase,
+    object: objIso3166ZafReceipt,
     metadata: {
-      apiName: "statute",
-      displayName: "statute",
-      pluralDisplayName: "statute",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "statuteId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkPhaseRecordedInLedger = defineLink({
-  apiName: "phaseRecordedInLedger",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iso3166ZafToRepositoryAnchor",
   one: {
-    object: objZafCompliancePhase,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "iso3166ZafGovernedRecords",
+      displayName: "iso3166ZafGovernedRecords",
+      pluralDisplayName: "iso3166ZafGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZafAuditLedgerEntry,
+    object: objIso3166ZafSchemeEntry,
     metadata: {
-      apiName: "phase",
-      displayName: "phase",
-      pluralDisplayName: "phase",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "phaseId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkCatalogEntryCitesStatute = defineLink({
-  apiName: "catalogEntryCitesStatute",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iso3166ZafToCanonicalParent",
   one: {
-    object: objZafCultureCatalogEntry,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "citedStatutes",
-      displayName: "citedStatutes",
-      pluralDisplayName: "citedStatutes",
+      apiName: "iso3166ZafSchemeItems",
+      displayName: "iso3166ZafSchemeItems",
+      pluralDisplayName: "iso3166ZafSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objZafStatuteRecord,
+    object: objIso3166ZafSchemeEntry,
     metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "catalogEntryId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterMarketEntryEntity = defineCreateObjectAction({
-  objectType: objZafMarketEntryEntity,
-  apiName: "register-market-entry-entity",
-  displayName: "Register Market-Entry Entity",
-  description: "Registers a new business entity for public-sector market entry in South Africa, initiating the compliance lifecycle.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIso3166ZafSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISO3166-ZAF scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    registrationNumber: reqStr(),
-    legalName: reqStr(),
-    iso3166Code: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -327,17 +363,17 @@ export const actionRegisterMarketEntryEntity = defineCreateObjectAction({
   },
 });
 
-export const actionAdvanceCompliancePhase = defineCreateObjectAction({
-  objectType: objZafCompliancePhase,
-  apiName: "advance-compliance-phase",
-  displayName: "Advance Compliance Phase",
-  description: "Transitions a market-entry entity to the next compliance phase, enforcing governor contract rules.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIso3166ZafConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISO3166-ZAF concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    phaseId: reqStr(),
-    phaseName: reqStr(),
-    sequenceOrder: reqInt(),
-    startedAt: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -346,74 +382,17 @@ export const actionAdvanceCompliancePhase = defineCreateObjectAction({
   },
 });
 
-export const actionVerifyStatuteProvenance = defineCreateObjectAction({
-  objectType: objZafStatuteRecord,
-  apiName: "verify-statute-provenance",
-  displayName: "Verify Statute Provenance",
-  description: "Re-fetches and verifies the source URL for a statute record, updating the retrievedAt timestamp and verification status.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIso3166ZafCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISO3166-ZAF.",
   status: "active",
   parameterConfiguration: {
-    statuteId: reqStr(),
-    statuteTitle: reqStr(),
-    sourceUrl: reqStr(),
-    retrievedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSealAuditLedgerEntry = defineCreateObjectAction({
-  objectType: objZafAuditLedgerEntry,
-  apiName: "seal-audit-ledger-entry",
-  displayName: "Seal Audit Ledger Entry",
-  description: "Marks an audit ledger entry as immutable, computing and storing its integrity checksum.",
-  status: "active",
-  parameterConfiguration: {
-    ledgerEntryId: reqStr(),
-    actionDescription: reqStr(),
-    actorId: reqStr(),
-    occurredAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateGovernorContract = defineCreateObjectAction({
-  objectType: objZafGovernorContract,
-  apiName: "evaluate-governor-contract",
-  displayName: "Evaluate Governor Contract",
-  description: "Runs the governor contract evaluation against a market-entry entity, updating the lastEvaluatedAt timestamp and flagging violations.",
-  status: "active",
-  parameterConfiguration: {
-    contractId: reqStr(),
-    contractName: reqStr(),
-    ruleCount: reqInt(),
-    lastEvaluatedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIngestCultureCatalogEntry = defineCreateObjectAction({
-  objectType: objZafCultureCatalogEntry,
-  apiName: "ingest-culture-catalog-entry",
-  displayName: "Ingest Culture Catalog Entry",
-  description: "Adds a new entry to the country-level regional-culture catalog, requiring a verified source URL and retrievedAt timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    catalogEntryId: reqStr(),
-    category: reqStr(),
-    name: reqStr(),
-    sourceUrl: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

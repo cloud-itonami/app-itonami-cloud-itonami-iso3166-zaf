@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ZafCompliancePhase } from './ZafCompliancePhase.js';
+import type { Iso3166ZafSchemeEntry } from './Iso3166ZafSchemeEntry.js';
+import type { Iso3166ZafCrosswalkEdge } from './Iso3166ZafCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZafAuditLedgerEntry {
+export namespace Iso3166ZafConceptNode {
   export type PropertyKeys =
-    | 'actionDescription'
-    | 'actorId'
-    | 'checksum'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
-    | 'ledgerEntryId'
-    | 'occurredAt'
-    | 'phaseId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phase: $SingleLinkAccessor<ZafCompliancePhase>;
+    readonly crosswalkEdges: Iso3166ZafCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ZafSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionDescription'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actionDescription: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Checksum'
+     *   display name: 'ClassificationCode'
      */
-    readonly checksum: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +91,33 @@ export namespace ZafAuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace ZafAuditLedgerEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZafAuditLedgerEntry, ZafAuditLedgerEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ZafConceptNode, Iso3166ZafConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafAuditLedgerEntry.Props = keyof ZafAuditLedgerEntry.Props,
-  > = $Osdk.Instance<ZafAuditLedgerEntry, OPTIONS, K>;
+    K extends keyof Iso3166ZafConceptNode.Props = keyof Iso3166ZafConceptNode.Props,
+  > = $Osdk.Instance<Iso3166ZafConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafAuditLedgerEntry.Props = keyof ZafAuditLedgerEntry.Props,
+    K extends keyof Iso3166ZafConceptNode.Props = keyof Iso3166ZafConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZafAuditLedgerEntry extends $ObjectTypeDefinition {
+export interface Iso3166ZafConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZafAuditLedgerEntry';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Iso3166ZafConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZafAuditLedgerEntry.ObjectSet;
-    props: ZafAuditLedgerEntry.Props;
-    linksType: ZafAuditLedgerEntry.Links;
-    strictProps: ZafAuditLedgerEntry.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'ZafAuditLedgerEntry';
-    description: 'An immutable audit record in the compliance audit ledger, capturing state transitions and governance decisions.';
-    displayName: 'Audit Ledger Entry';
+    objectSet: Iso3166ZafConceptNode.ObjectSet;
+    props: Iso3166ZafConceptNode.Props;
+    linksType: Iso3166ZafConceptNode.Links;
+    strictProps: Iso3166ZafConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166ZafConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-ZAF Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +169,43 @@ export interface ZafAuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phase: $ObjectMetadata.Link<ZafCompliancePhase, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166ZafCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ZafSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionDescription'
+       *   display name: 'CanonicalLabel'
        */
-      actionDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Checksum'
+       *   display name: 'ClassificationCode'
        */
-      checksum: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +233,33 @@ export interface ZafAuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'HierarchyDepth'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'ParentConceptCode'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface ZafAuditLedgerEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ZafAuditLedgerEntry';
+    rid: 'ri.Iso3166ZafConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ZafAuditLedgerEntry = {
+export const Iso3166ZafConceptNode = {
   type: 'object',
-  apiName: 'ZafAuditLedgerEntry',
+  apiName: 'Iso3166ZafConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZafAuditLedgerEntry',
+    rid: 'ri.Iso3166ZafConceptNode',
   },
-} satisfies ZafAuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as ZafAuditLedgerEntry;
+} satisfies Iso3166ZafConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166ZafConceptNode;

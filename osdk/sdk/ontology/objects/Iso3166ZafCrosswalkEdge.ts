@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ZafStatuteRecord } from './ZafStatuteRecord.js';
+import type { Iso3166ZafConceptNode } from './Iso3166ZafConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZafCultureCatalogEntry {
+export namespace Iso3166ZafCrosswalkEdge {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'category'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'name'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summary'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citedStatutes: ZafStatuteRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166ZafConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'ConceptNodeId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ZafCultureCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'MappingRelation'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Summary'
+     *   display name: 'TargetConceptCode'
      */
-    readonly summary: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ZafCultureCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZafCultureCatalogEntry, ZafCultureCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ZafCrosswalkEdge, Iso3166ZafCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafCultureCatalogEntry.Props = keyof ZafCultureCatalogEntry.Props,
-  > = $Osdk.Instance<ZafCultureCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166ZafCrosswalkEdge.Props = keyof Iso3166ZafCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166ZafCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZafCultureCatalogEntry.Props = keyof ZafCultureCatalogEntry.Props,
+    K extends keyof Iso3166ZafCrosswalkEdge.Props = keyof Iso3166ZafCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZafCultureCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166ZafCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZafCultureCatalogEntry';
-  primaryKeyApiName: 'catalogEntryId';
+  apiName: 'Iso3166ZafCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZafCultureCatalogEntry.ObjectSet;
-    props: ZafCultureCatalogEntry.Props;
-    linksType: ZafCultureCatalogEntry.Links;
-    strictProps: ZafCultureCatalogEntry.StrictProps;
-    requiredProps: 'catalogEntryId';
-    apiName: 'ZafCultureCatalogEntry';
-    description: 'A single entry in the country-level regional-culture catalog (national dishes, protected products, crafts, festivals, heritage sites) for South Africa.';
-    displayName: 'Culture Catalog Entry';
+    objectSet: Iso3166ZafCrosswalkEdge.ObjectSet;
+    props: Iso3166ZafCrosswalkEdge.Props;
+    linksType: Iso3166ZafCrosswalkEdge.Links;
+    strictProps: Iso3166ZafCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166ZafCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-ZAF concepts to external registries.';
+    displayName: 'ISO3166-ZAF Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface ZafCultureCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedStatutes: $ObjectMetadata.Link<ZafStatuteRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166ZafConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'ConceptNodeId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ZafCultureCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'MappingRelation'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Summary'
+       *   display name: 'TargetConceptCode'
        */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ZafCultureCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ZafCultureCatalogEntry';
+    rid: 'ri.Iso3166ZafCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ZafCultureCatalogEntry = {
+export const Iso3166ZafCrosswalkEdge = {
   type: 'object',
-  apiName: 'ZafCultureCatalogEntry',
+  apiName: 'Iso3166ZafCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZafCultureCatalogEntry',
+    rid: 'ri.Iso3166ZafCrosswalkEdge',
   },
-} satisfies ZafCultureCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as ZafCultureCatalogEntry;
+} satisfies Iso3166ZafCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166ZafCrosswalkEdge;
